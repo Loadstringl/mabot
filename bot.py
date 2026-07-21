@@ -10,8 +10,10 @@ import re
 from collections import defaultdict
 from dotenv import load_dotenv
 
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=False)
 TOKEN = os.getenv("DISCORD_TOKEN")
+if not TOKEN:
+    print("ERROR: DISCORD_TOKEN not set!", flush=True)
 GUILD_ID = 1515349136197550212
 
 intents = discord.Intents.default()
